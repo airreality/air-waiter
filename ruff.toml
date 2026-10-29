@@ -6,6 +6,7 @@ select = ["ALL"]
 
 ignore = [
     "COM",     # flake8-commas
+    "CPY",     # flake8-copyright
     "T20",     # flake8-print
     "FIX",     # flake8-fixme
     "ERA",     # eradicate
