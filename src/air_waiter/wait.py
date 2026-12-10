@@ -30,7 +30,7 @@ class NoResult:
 
 
 class Wait[T]:
-    def __init__(  # noqa: PLR0913
+    def __init__(  # ruff: ignore[too-many-arguments]
         self,
         action: Callable[..., T],
         *args: Any,
@@ -148,13 +148,13 @@ class Wait[T]:
         return self._poll(predicate=partial(operator.is_not, value))
 
     def until_is_true(self) -> Literal[True]:
-        return self._poll(predicate=partial(operator.is_, True))  # noqa: FBT003  # ty: ignore[invalid-return-type]
+        return self._poll(predicate=partial(operator.is_, True))  # ruff: ignore[boolean-positional-value-in-call]  # ty: ignore[invalid-explicit-return]
 
     def until_is_false(self) -> Literal[False]:
-        return self._poll(predicate=partial(operator.is_, False))  # noqa: FBT003  # ty: ignore[invalid-return-type]
+        return self._poll(predicate=partial(operator.is_, False))  # ruff: ignore[boolean-positional-value-in-call]  # ty: ignore[invalid-explicit-return]
 
     def until_is_none(self) -> None:
-        return self._poll(predicate=partial(operator.is_, None))  # ty: ignore[invalid-return-type]
+        return self._poll(predicate=partial(operator.is_, None))  # ty: ignore[invalid-explicit-return]
 
     def until_is_not_none(self) -> T:
         # TODO: is it possible to constraint this method annotation that it never returns none?

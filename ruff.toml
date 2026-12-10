@@ -1,37 +1,41 @@
 target-version = "py312"
 line-length = 120
 
+[format]
+preview = true
+
 [lint]
+preview = true
 select = ["ALL"]
 
 ignore = [
     "COM",     # flake8-commas
     "CPY",     # flake8-copyright
+    "D10",     # undocumented
     "T20",     # flake8-print
     "FIX",     # flake8-fixme
     "ERA",     # eradicate
 
-    "ANN401",  # Checks that function arguments are annotated with a more specific type than `Any`
-    "D10",     # Undocumented
-    "PT007",   # Wrong values type in `@pytest.mark.parametrize` expected `list` of `tuple`
-    "PT019",   # Fixture without value is injected as parameter, use `@pytest.mark.usefixtures` instead
-    "RUF021",  # Checks for chained operators where adding parentheses could improve the clarity of the code
-    "S101",    # Use of `assert` detected
-    "TD002",   # Missing author in TODO
+    "any-type",
+    "assert",
+    "docstring-missing-exception",
+    "missing-todo-author",
+    "parenthesize-chained-operators",
+    "pytest-fixture-param-without-value",
+    "pytest-parametrize-values-wrong-type",
 ]
 
 [lint.per-file-ignores]
 "tests/*" = [
-    "ARG001",  # Unused function argument
-    "ARG002",  # Unused method argument
-    "ARG004",  # Unused static method argument
-    "FBT001",  # Boolean-typed positional argument in function definition
-    "SLF001",  # Checks for accesses on "private" class members
-]
-"tests/unit/*" = [
-    "PLC0415",  # `import` should be at the top-level of a file
-    "PLR0917",  # Too many positional arguments
-    "PLC2701",  # Private name import from external module
+    "boolean-type-hint-positional-argument",
+    "import-outside-top-level",
+    "import-private-name",
+    "private-member-access",
+    "too-many-positional-arguments",
+    "too-many-public-methods",
+    "unused-function-argument",
+    "unused-method-argument",
+    "unused-static-method-argument",
 ]
 
 [lint.isort]

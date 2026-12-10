@@ -236,7 +236,7 @@ class TestWait:
         expected_call_count = 2
         expected_result = 4
         action_mock = mocker.Mock(side_effect=(2, 4))
-        result = Wait(action_mock, timeout=1, interval=0).until(predicate=lambda x: x > 3)  # noqa: PLR2004
+        result = Wait(action_mock, timeout=1, interval=0).until(predicate=lambda x: x > 3)  # ruff: ignore[magic-value-comparison]
         assert result == expected_result
         assert action_mock.call_count == expected_call_count
 
@@ -263,7 +263,7 @@ class TestWait:
         expected_call_count = 2
         expected_result = 2
         action_mock = mocker.Mock(side_effect=(4, 2))
-        result = Wait(action_mock, timeout=1, interval=0).until_not(predicate=lambda x: x > 3)  # noqa: PLR2004
+        result = Wait(action_mock, timeout=1, interval=0).until_not(predicate=lambda x: x > 3)  # ruff: ignore[magic-value-comparison]
         assert result == expected_result
         assert action_mock.call_count == expected_call_count
 
@@ -311,7 +311,7 @@ class TestWait:
     def test_until_is_negative(mocker: MockFixture, value: Any) -> None:
         expected_call_count = 2
         action_mock = mocker.Mock(side_effect=(value, True))
-        result = Wait(action_mock, timeout=1, interval=0).until_is(True)  # noqa: FBT003
+        result = Wait(action_mock, timeout=1, interval=0).until_is(True)  # ruff: ignore[boolean-positional-value-in-call]
         assert result is True
         assert action_mock.call_count == expected_call_count
 
@@ -330,7 +330,7 @@ class TestWait:
     def test_until_is_not_negative(mocker: MockFixture, value: Any) -> None:
         expected_call_count = 2
         action_mock = mocker.Mock(side_effect=(False, value))
-        result = Wait(action_mock, timeout=1, interval=0).until_is_not(False)  # noqa: FBT003
+        result = Wait(action_mock, timeout=1, interval=0).until_is_not(False)  # ruff: ignore[boolean-positional-value-in-call]
         assert result == value
         assert action_mock.call_count == expected_call_count
 
