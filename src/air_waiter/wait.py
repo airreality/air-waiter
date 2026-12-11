@@ -156,9 +156,7 @@ class Wait[T]:
     def until_is_none(self) -> None:
         return self._poll(predicate=partial(operator.is_, None))  # ty: ignore[invalid-explicit-return]
 
-    def until_is_not_none(self) -> T:
-        # TODO: is it possible to constraint this method annotation that it never returns none?
-        # without passing action as method argument?
-        # action: Callable[..., T | None]
-        # https://github.com/airreality/air-waiter/issues/4
-        return self._poll(predicate=partial(operator.is_not, None))
+    def until_is_not_none[S](self: Wait[S | None]) -> S:
+        result = self._poll(predicate=partial(operator.is_not, None))
+        assert result is not None
+        return result
